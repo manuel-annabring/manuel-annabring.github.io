@@ -114,17 +114,17 @@ const posters = [
     label: "My Wheelie Tracker, an iOS app for tracking wheelie rides.",
   },
   {
-    id: "ui-catalog",
+    id: "what-is-this-thing",
     type: "image",
     width: 1.32,
     position: {
       angle: MathUtils.degToRad(226),
       y: 0.72,
     },
-    path: "/posters/ui-catalog.webp",
+    path: "/posters/what-is-this-thing.webp",
     layer: 3,
-    url: "https://apps.apple.com/us/app/ui-catalog-for-swiftui/id6788291355",
-    label: "UI Catalog for SwiftUI, a SwiftUI component reference app.",
+    url: "https://en.wikipedia.org/wiki/Advertising_column",
+    label: "Curious what a Litfaßsäule is? Read more on Wikipedia",
   },
   {
     id: "farted",
@@ -140,17 +140,17 @@ const posters = [
     label: "Farted, a fun iOS app for logging and tracking farts.",
   },
   {
-    id: "what-is-this-thing",
+    id: "tea-nook",
     type: "image",
     width: 1.2,
     position: {
       angle: MathUtils.degToRad(301),
       y: 0.81,
     },
-    path: "/posters/what-is-this-thing.webp",
+    path: "/posters/tea-nook.webp",
     layer: 2,
-    url: "https://en.wikipedia.org/wiki/Advertising_column",
-    label: "Curious what a Litfaßsäule is? Read more on Wikipedia",
+    url: "https://manuel-annabring.github.io/tea-nook/",
+    label: "Tea Nook, a cozy 3D tea corner in your browser",
   },
   {
     id: "typewriter",
