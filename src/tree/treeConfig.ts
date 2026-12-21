@@ -13,8 +13,8 @@ const tree: {
   foliageColor: string;
   trunkColor: string;
 } = {
-  positionX: 3.4,
-  distanceFromCurb: 0.9, // same distance from the road as the bench and the trash can
+  positionX: 4.4,
+  distanceFromCurb: 3.1, // further onto the sidewalk than the bench and the trash can
   trunkHeight: 0.3,
   trunkRadius: 0.1,
   tiers: 4,
