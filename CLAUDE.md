@@ -10,6 +10,7 @@
 ## Working mode
 
 - **Claude writes the code**; Manuel reads along, understands it and makes the decisions. (Earlier commits were written by Manuel himself; from now on this mode applies.)
+- **The goal is learning, not speed.** This is Manuel's first real three.js project after the Three.js Journey course. Before writing code for a new step, discuss it and agree on sub-steps together; the checklist in `SPEC.md` stays rough on purpose.
 - **Small iterations**: one step from `SPEC.md` at a time, small enough that the diff and the scene can be reviewed in a few minutes.
 - **Per iteration**:
   1. Pick the next step from the checklist in `SPEC.md`.

@@ -31,7 +31,7 @@ The scene is a single advertising column in an empty room. The goal is to place 
 
 ## Checklist (implementation order)
 
-- [ ] 1. Ground: sidewalk, curb, road with center line, column at its new spot
+- [x] 1. Ground: sidewalk, curb, road with center line, column at its new spot
 - [ ] 2. Backdrop: building facades, street lamps, bench, trash can
 - [ ] 3. Christmas tree with baubles and string lights, warm light
 - [ ] 4a. Snow: falling flakes (vertex shader)
@@ -43,3 +43,20 @@ The scene is a single advertising column in an empty room. The goal is to place 
 
 - Should the camera / intro animation be adapted to the larger scene?
 - Should the orbit controls be limited so the viewer cannot look behind the backdrop?
+
+## Performance baseline
+
+Lighthouse, 2026-10-16 (after the WebP poster conversion): Performance 48, Accessibility 95, Best Practices 100, SEO 82. Performance is the weak spot, likely driven by the JS bundle size and the HDR/texture assets. Use this as the reference for the performance check in step 6.
+
+## Backlog
+
+Ideas outside the city scene. Not part of the core; pick them up deliberately.
+
+- Create an own GLB model in Blender.
+- Shader extras such as paper creases, a rim glow on hover, or dust particles.
+- Add textures to the column (currently a plain standard material).
+- Animate a poster on hover: increase its radius slightly so it "comes out of the pillar".
+- Add an animated top-right arrow icon over each poster that has a `url`, so mobile and desktop users notice it is clickable.
+- Loading state while the scene loads: HTML overlay via drei's `<Loader />` / `useProgress`, or a 3D `<Text>Loading...</Text>` fallback via an explicit `<Suspense>`. Deferred for now.
+- Decide whether to tighten camera `near`/`far` (still the three.js defaults, 0.1 / 1000) for more depth precision, especially if `layerStep` shrinks or flicker appears. Becomes more relevant as the scene grows.
+- Code-split the JS bundle. The bundle (1.5 MB raw / 447 KB gzipped) is the single heaviest asset, bigger than all images combined. Candidate: lazy-load `leva` (dev-only debug UI) via `React.lazy`.
