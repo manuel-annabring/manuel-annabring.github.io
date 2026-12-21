@@ -4,6 +4,7 @@ import Controls from "./scene/Controls";
 import Layout from "./scene/Layout";
 import Lights from "./scene/Lights";
 import Shadows from "./scene/Shadows";
+import Street from "./street/Street";
 import useIntroCamera from "./scene/useIntroCamera";
 
 export default function Experience() {
@@ -16,6 +17,7 @@ export default function Experience() {
       {introIsFinished && <Controls />}
 
       <Layout>
+        <Street />
         <Column />
         <Content />
         <Shadows />
