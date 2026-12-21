@@ -13,7 +13,7 @@ const streetLamp: {
   glowColor: string; // lamp head, self-lit (no real light source yet)
   glowIntensity: number;
 } = {
-  positionsX: [-28, -18, -8, 2, 12, 22], // not centered on the column on purpose, to avoid a stiff symmetry
+  positionsX: [-26.5, -16.5, -6.5, 3.5, 13.5, 23.5], // not centered on the column on purpose, to avoid a stiff symmetry
   distanceFromCurb: 0.4,
   poleHeight: 4.2,
   poleRadius: 0.06,
