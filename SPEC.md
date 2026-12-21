@@ -33,7 +33,7 @@ The scene is a single advertising column in an empty room. The goal is to place 
 ## Checklist (implementation order)
 
 - [x] 1. Ground: sidewalk, curb, road with center line, column at its new spot
-- [ ] 2. Backdrop: building facades, street lamps, bench, trash can
+- [x] 2. Backdrop: building facades, street lamps, bench, trash can
 - [ ] 3. Christmas tree with baubles and string lights, warm light
 - [ ] 4a. Snow: falling flakes (vertex shader)
 - [ ] 4b. Snow: snow cover on upward-facing surfaces (fragment shader)
