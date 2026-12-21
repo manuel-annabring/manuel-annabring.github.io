@@ -3,7 +3,7 @@ import { ExtrudeGeometry, Shape } from "three";
 import tree from "./treeConfig";
 
 // The star on top of the tree: a five-pointed star outline, extruded into a thick flat shape.
-// The origin is the tip of the tree, the star faces +z (toward the street side).
+// The origin is the tip of the tree; without rotation the star faces +z (toward the street side).
 export default function Star() {
   const { outerRadius, innerRadius, thickness, color, rotationDegrees, sinkFactor } = tree.star;
 
@@ -32,9 +32,10 @@ export default function Star() {
   }, [outerRadius, innerRadius, thickness]);
 
   // the star's center sits a little above the tip, so its lower points stick into the cone instead of floating above it;
-  // a positive rotation turns it clockwise as seen from the front (rotation around z is counter-clockwise, hence the minus)
+  // it turns around the vertical axis (a point stays up); a positive angle is clockwise seen from above, and three.js
+  // rotates counter-clockwise for positive angles, hence the minus
   return (
-    <mesh geometry={geometry} position-y={outerRadius * sinkFactor} rotation-z={-(rotationDegrees * Math.PI) / 180}>
+    <mesh geometry={geometry} position-y={outerRadius * sinkFactor} rotation-y={-(rotationDegrees * Math.PI) / 180}>
       {/* basic material: not affected by scene lights, so the star always looks lit */}
       <meshBasicMaterial color={color} toneMapped={false} />
     </mesh>

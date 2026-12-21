@@ -41,7 +41,7 @@ const tree: {
     innerRadius: number; // distance from the center to the notches between the points
     thickness: number;
     color: string;
-    rotationDegrees: number; // clockwise as seen from the front
+    rotationDegrees: number; // turn around the vertical axis, clockwise as seen from above
     sinkFactor: number; // height of the star's center above the tree tip, in outer radii (lower = deeper in the tip)
   };
   light: {
