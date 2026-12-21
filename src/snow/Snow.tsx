@@ -50,6 +50,10 @@ export default function Snow() {
       uDrift: { value: snow.drift },
       uSwayAmount: { value: snow.sway.amount },
       uSwaySpeed: { value: snow.sway.speed },
+      uFadeBottom: { value: snow.fade.bottom },
+      uFadeTop: { value: snow.fade.top },
+      uNearStart: { value: snow.nearFade.start },
+      uNearEnd: { value: snow.nearFade.end },
     }),
     [roadTopY],
   );

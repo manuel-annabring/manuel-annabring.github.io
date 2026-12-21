@@ -8,6 +8,8 @@ const snow: {
   speed: { min: number; max: number }; // fall speed range in units per second (random per flake, gives depth)
   drift: number; // constant sideways speed in units per second (slight)
   sway: { amount: number; speed: number }; // swing width in units, swing speed in radians per second
+  fade: { bottom: number; top: number }; // share of the box height over which flakes fade out at the bottom / in at the top (0..1)
+  nearFade: { start: number; end: number }; // distance to the camera: invisible below start, fully visible from end
   color: string;
   opacity: number;
   seed: number; // changes where the flakes are
@@ -19,6 +21,8 @@ const snow: {
   speed: { min: 0.2, max: 0.5 },
   drift: 0.08,
   sway: { amount: 0.15, speed: 0.8 },
+  fade: { bottom: 0.15, top: 0.1 },
+  nearFade: { start: 1.5, end: 4 },
   color: "#ffffff",
   opacity: 0.9,
   seed: 5,

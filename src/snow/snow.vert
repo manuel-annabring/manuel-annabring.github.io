@@ -28,6 +28,16 @@ uniform float uDrift;
 uniform float uSwayAmount;
 uniform float uSwaySpeed;
 
+// uFadeBottom / uFadeTop: how much of the box height (0..1) the flakes fade out over at the bottom and the top
+// uNearStart / uNearEnd: flakes closer to the camera than uNearStart are invisible, fully visible from uNearEnd on
+uniform float uFadeBottom;
+uniform float uFadeTop;
+uniform float uNearStart;
+uniform float uNearEnd;
+
+// vAlpha: visibility of this flake (0..1), handed over to the fragment shader
+varying float vAlpha;
+
 void main() {
   // every flake sinks with its own speed. mod() wraps the height around the box: a flake that falls out
   // at the bottom comes back in at the top, so the snow never runs out. All of it is computed here on the
@@ -48,6 +58,14 @@ void main() {
   // position moved into the camera's view (modelView) and then onto the screen (projection)
   vec4 viewPosition = modelViewMatrix * vec4(flakePosition, 1.0);
   gl_Position = projectionMatrix * viewPosition;
+
+  // Fade in at the top and out at the bottom, so flakes never pop in or out of existence at the box edges.
+  // heightInBox is 0 at the bottom of the box and 1 at the top; smoothstep gives a soft ramp between two values.
+  float heightInBox = (flakePosition.y - uBaseY) / uHeight;
+  float fadeVertical = smoothstep(0.0, uFadeBottom, heightInBox) * (1.0 - smoothstep(1.0 - uFadeTop, 1.0, heightInBox));
+  // Fade out flakes right in front of the camera: they would be huge, blurry blobs covering the posters.
+  float fadeNear = smoothstep(uNearStart, uNearEnd, -viewPosition.z);
+  vAlpha = fadeVertical * fadeNear;
 
   // point size in pixels; dividing by the distance to the camera makes far flakes smaller (perspective)
   gl_PointSize = aSize * uSize * uPixelRatio * (100.0 / -viewPosition.z);
