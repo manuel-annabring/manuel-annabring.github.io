@@ -10,7 +10,9 @@ const tree: {
   baseRadius: number; // radius of the lowest cone
   topRadiusFactor: number; // radius of the highest cone relative to the lowest one
   radialSegments: number;
-  foliageColor: string;
+  foliageColors: string[]; // one shade per cone from the bottom up (repeats if there are more cones than colors)
+  edgeJitter: number; // how uneven the lower edge of each cone is (0 = perfect circle, 0.1 = up to 10% in and out)
+  seed: number; // changes the unevenness
   trunkColor: string;
   baubles: {
     countAtBase: number; // baubles on the lowest cone; higher cones get fewer, in proportion to their radius
@@ -61,7 +63,9 @@ const tree: {
   baseRadius: 0.8,
   topRadiusFactor: 0.4,
   radialSegments: 16,
-  foliageColor: "#5e7a62",
+  foliageColors: ["#587a5e", "#678a66", "#5a7c60", "#6a8b6a"],
+  edgeJitter: 0.07,
+  seed: 11,
   trunkColor: "#6b5a47",
   baubles: {
     countAtBase: 6,
