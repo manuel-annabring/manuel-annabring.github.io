@@ -15,14 +15,15 @@ The scene is a single advertising column in an empty room. The goal is to place 
 ## Elements
 
 - **Ground**: sidewalk with a slightly raised curb, an asphalt road behind it with a dashed center line. The column stands at the edge of the sidewalk.
-- **Backdrop**: simple building facades as silhouettes in the background (little detail), two street lamps, a bench, a trash can.
+- **Backdrop**: simple building facades as silhouettes in the background (little detail), a row of street lamps along the curb (evenly spaced, running toward both ends of the street), a bench, a trash can.
 - **Christmas tree** on the sidewalk, decorated with baubles and warm string lights.
 - **Snow**, built with shaders:
   - Falling flakes: particles animated in the vertex shader, large soft white flakes with slightly varying size and fall speed (for depth), slow swaying motion, only slight sideways drift, soft fade-out near the ground. A few hundred to a few thousand particles.
   - Snow cover: a fragment shader that adds white on all upward-facing surfaces (ground, bench, roofs), driven by surface normals.
   - Character: **gentle and calm**, no storm.
 - **Pedestrians**: two or three simple, stylized figures walking slowly along the sidewalk; one stops briefly to look at a poster.
-- **Atmosphere**: light haze in the background, lighting polish.
+- **Atmosphere**: light haze in the background, lighting polish. The scene fades softly into darkness (evening-colored fog, same color as the background), so the ends of the street, the sidewalk and the facade row are never visible. Fog starts beyond the column and posters so they stay untouched.
+- **Lamp lighting**: only the few lamps nearest to the column get real lights; the distant ones are faked with a glowing head and a soft light pool on the ground (mobile performance).
 
 ## Non-goals
 
@@ -37,7 +38,7 @@ The scene is a single advertising column in an empty room. The goal is to place 
 - [ ] 4a. Snow: falling flakes (vertex shader)
 - [ ] 4b. Snow: snow cover on upward-facing surfaces (fragment shader)
 - [ ] 5. Pedestrians, including one stopping at a poster
-- [ ] 6. Atmosphere: haze, lighting polish, performance check (especially mobile)
+- [ ] 6. Atmosphere: haze and fade into darkness (fog), lighting polish, real lights only for the nearest lamps, performance check (especially mobile)
 
 ## Open questions
 
