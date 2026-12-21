@@ -3,6 +3,7 @@ import Column from "./column/Column";
 import Content from "./content/Content";
 import Benches from "./props/Benches";
 import StreetLamps from "./props/StreetLamps";
+import TrashCans from "./props/TrashCans";
 import Controls from "./scene/Controls";
 import Layout from "./scene/Layout";
 import Lights from "./scene/Lights";
@@ -24,6 +25,7 @@ export default function Experience() {
         <Backdrop />
         <StreetLamps />
         <Benches />
+        <TrashCans />
         <Column />
         <Content />
         <Shadows />
