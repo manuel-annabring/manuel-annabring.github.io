@@ -5,7 +5,7 @@ const sceneConfig: {
   cameraRestPosition: Vec3;
   introDuration: number;
 } = {
-  cameraStartPosition: [-0.27, 5.71, 13.87],
+  cameraStartPosition: [-0.5, 7, 20],
   cameraRestPosition: [3.71, 0.74, 5.87],
   introDuration: 1.5,
 };
