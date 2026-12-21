@@ -1,6 +1,6 @@
 import street from "./streetConfig";
 
-export default function CenterLine({ topY, curbEdgeZ }) {
+export default function CenterLine({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: number }) {
   const { width, dashLength, gapLength, color, lift } = street.centerLine;
   const z = curbEdgeZ - street.road.width / 2;
   const period = dashLength + gapLength;

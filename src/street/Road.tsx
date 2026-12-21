@@ -1,6 +1,6 @@
 import street from "./streetConfig";
 
-export default function Road({ topY, curbEdgeZ }) {
+export default function Road({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: number }) {
   const { width, color } = street.road;
   // spans from the curb away from the camera (-z)
   const centerZ = curbEdgeZ - width / 2;

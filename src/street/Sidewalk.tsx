@@ -1,6 +1,6 @@
 import street from "./streetConfig";
 
-export default function Sidewalk({ topY, curbEdgeZ }) {
+export default function Sidewalk({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: number }) {
   const { depth, color } = street.sidewalk;
   // starts where the curb ends, so the two slabs touch but never overlap (overlapping faces cause z-fighting)
   const startZ = curbEdgeZ + street.curb.width;
