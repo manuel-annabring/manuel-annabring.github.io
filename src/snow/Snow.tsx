@@ -5,7 +5,8 @@ import { BufferGeometry, Color, Float32BufferAttribute } from "three";
 import useStreetLevels from "../street/useStreetLevels";
 import { createRandom } from "../utils/random";
 import snow from "./snowConfig";
-import { snowFragmentShader, snowVertexShader } from "./snowShaders";
+import snowFragmentShader from "./snow.frag?raw";
+import snowVertexShader from "./snow.vert?raw";
 
 // The snow: one Points object. Every flake is a vertex with a random position and size; the shaders draw them.
 export default function Snow() {
