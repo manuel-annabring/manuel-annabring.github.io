@@ -35,7 +35,29 @@
 
 import { MathUtils } from "three";
 
-const posters = [
+type PosterBase = {
+  id: string;
+  position: { angle: number; y: number };
+  layer: number;
+  url?: string;
+  label?: string; // accessible name for the link
+};
+
+export type ImagePosterData = PosterBase & {
+  type: "image";
+  width: number;
+  path: string;
+};
+
+export type TextPosterData = PosterBase & {
+  type: "text";
+  text: string;
+  fontSize: number;
+};
+
+export type PosterData = ImagePosterData | TextPosterData;
+
+const posters: PosterData[] = [
   {
     id: "name",
     type: "image",
