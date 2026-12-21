@@ -11,7 +11,7 @@ const street = {
   },
 
   curb: {
-    offsetFromColumn: 0.5, // gap between the column base edge and the curb
+    offsetFromColumn: 1.5, // gap between the column base edge and the curb
     width: 0.25,
     height: 0.15, // how far the sidewalk rises above the road
     color: "#e8e1d2",
