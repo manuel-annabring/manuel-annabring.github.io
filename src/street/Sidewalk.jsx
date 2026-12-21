@@ -2,8 +2,9 @@ import street from "./streetConfig";
 
 export default function Sidewalk({ topY, curbEdgeZ }) {
   const { depth, color } = street.sidewalk;
-  // spans from the curb's outer edge toward the camera
-  const centerZ = curbEdgeZ + depth / 2;
+  // starts where the curb ends, so the two slabs touch but never overlap (overlapping faces cause z-fighting)
+  const startZ = curbEdgeZ + street.curb.width;
+  const centerZ = startZ + depth / 2;
 
   return (
     <mesh position={[0, topY - street.slabThickness / 2, centerZ]}>

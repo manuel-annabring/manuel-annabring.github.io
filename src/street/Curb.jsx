@@ -1,13 +1,15 @@
 import street from "./streetConfig";
 
 // The curb stone is the lighter strip at the sidewalk's road-side edge. Its side face drops down to the road.
+// It is a full-height slab (like the sidewalk) so no gap is visible underneath.
 export default function Curb({ topY, curbEdgeZ }) {
   const { width, height, color } = street.curb;
+  const totalHeight = height + street.slabThickness;
   const centerZ = curbEdgeZ + width / 2;
 
   return (
-    <mesh position={[0, topY - height / 2 + 0.001, centerZ]}>
-      <boxGeometry args={[street.length, height + 0.002, width]} />
+    <mesh position={[0, topY - totalHeight / 2, centerZ]}>
+      <boxGeometry args={[street.length, totalHeight, width]} />
       <meshStandardMaterial color={color} />
     </mesh>
   );
