@@ -32,7 +32,7 @@ const tree: {
   foliageColor: "#5e7a62",
   trunkColor: "#6b5a47",
   baubles: {
-    countAtBase: 9,
+    countAtBase: 6,
     radius: 0.07,
     colors: ["#d98aa8", "#e6c35c", "#efe6cf", "#2b3050"], // the poster palette: pink, yellow, cream, navy
     seed: 7,

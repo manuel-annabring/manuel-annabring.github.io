@@ -33,14 +33,20 @@ export default function Baubles() {
       // the upper part of every cone but the top one is hidden inside the cone above, so keep clear of it
       const maxFraction = isTop ? 0.65 : 1 - tree.tierOverlap - 0.05;
 
+      let firstColor = "";
+      let previousColor = "";
       for (let n = 0; n < count; n++) {
-        // evenly spread around the cone, with a little jitter so it does not look like a grid
-        const angle = ((n + random() * 0.6) / count) * Math.PI * 2 + i * 1.3;
+        // evenly spread around the cone, with only a little jitter so neighbors never end up close together
+        const angle = ((n + random() * 0.3) / count) * Math.PI * 2 + i * 1.3;
         // how far up the slope (0 = cone bottom edge, 1 = tip)
         const fraction = 0.1 + random() * (maxFraction - 0.1);
         // the cone narrows linearly toward the tip; push the bauble outward so it sits on the surface
         const radius = tier.radius * (1 - fraction) + config.radius * 0.6;
-        const color = config.colors[Math.floor(random() * config.colors.length)];
+        // random color, but never the same as the previous bauble on this cone (or the first one, for the last bauble)
+        const options = config.colors.filter((c) => c !== previousColor && (n < count - 1 || c !== firstColor));
+        const color = options[Math.floor(random() * options.length)];
+        if (n === 0) firstColor = color;
+        previousColor = color;
         result.push({
           position: [Math.cos(angle) * radius, tier.y + fraction * tier.height, Math.sin(angle) * radius],
           color,
