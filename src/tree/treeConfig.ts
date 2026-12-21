@@ -63,7 +63,7 @@ const tree: {
     color: "#ffd98a",
     startHeight: 0.5,
     endMargin: 0.25,
-    cableRadius: 0.012,
+    cableRadius: 0.008,
     cableColor: "#2d3a30",
     colors: ["#ffd98a", "#ffc673", "#fff0c4"],
     seed: 3,
