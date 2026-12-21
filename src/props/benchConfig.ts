@@ -13,7 +13,7 @@ const bench: {
   woodColor: string;
   metalColor: string;
 } = {
-  positionsX: [-3],
+  positionsX: [-5],
   distanceFromCurb: 0.9,
   width: 1.8,
   seatDepth: 0.5,
