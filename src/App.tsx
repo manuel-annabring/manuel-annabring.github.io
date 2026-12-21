@@ -1,7 +1,7 @@
 import { Canvas } from "@react-three/fiber";
 import { Leva } from "leva";
-import AccessibleLinks from "./content/AccessibleLinks.jsx";
-import Experience from "./Experience.jsx";
+import AccessibleLinks from "./content/AccessibleLinks";
+import Experience from "./Experience";
 import sceneConfig from "./scene/sceneConfig";
 
 export default function App() {

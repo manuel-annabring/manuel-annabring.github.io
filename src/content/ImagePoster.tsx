@@ -1,13 +1,21 @@
 import { useTexture } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { useControls } from "leva";
-import { useMemo } from "react";
+import { useLayoutEffect, useMemo } from "react";
 import { MathUtils, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
+import type { Texture } from "three";
 import posterConfig from "./posterConfig";
+import type { ImagePosterData } from "./posters";
 import useLink from "./useLink";
 
-export default function ImagePoster({ poster, radius, normalMapTexture }) {
-  const { id, position, width, path, layer = 1, url } = poster;
+type ImagePosterProps = {
+  poster: ImagePosterData;
+  radius: number;
+  normalMapTexture: Texture; // shared paper normal map, cloned per poster
+};
+
+export default function ImagePoster({ poster, radius, normalMapTexture }: ImagePosterProps) {
+  const { id, position, width, path, url } = poster;
 
   const { onClick, onPointerOver, onPointerOut } = useLink(url);
 
@@ -43,8 +51,10 @@ export default function ImagePoster({ poster, radius, normalMapTexture }) {
 
     return clone;
   }, [normalMapTexture, id]);
-  normalMapTextureClone.repeat.x = width / normalMapTileSize;
-  normalMapTextureClone.repeat.y = height / normalMapTileSize;
+  // tile the normal map to the poster's size (in an effect: a memoized texture must not be mutated during render)
+  useLayoutEffect(() => {
+    normalMapTextureClone.repeat.set(width / normalMapTileSize, height / normalMapTileSize);
+  }, [normalMapTextureClone, width, height, normalMapTileSize]);
 
   return (
     <group rotation-y={position.angle} position-y={position.y}>
