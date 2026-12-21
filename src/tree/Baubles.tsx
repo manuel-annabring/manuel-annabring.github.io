@@ -1,19 +1,8 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Color, InstancedMesh, Object3D } from "three";
+import { createRandom } from "./random";
 import tree from "./treeConfig";
 import { getTreeTiers } from "./treeTiers";
-
-// A small deterministic random generator (mulberry32), so the baubles sit in the same spots on every load.
-function createRandom(seed: number) {
-  let a = seed;
-  return () => {
-    a += 0x6d2b79f5;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 // All baubles of the tree in ONE draw call (InstancedMesh): one sphere geometry, one transform and one color per bauble.
 export default function Baubles() {

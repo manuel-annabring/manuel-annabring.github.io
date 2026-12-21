@@ -26,6 +26,15 @@ const tree: {
     color: string;
     startHeight: number; // height of the first bulb above the foot
     endMargin: number; // how far below the tip the string ends
+    cableRadius: number;
+    cableColor: string;
+    colors: string[]; // each bulb picks one at random (slightly different warm tones)
+    seed: number; // changes the irregularities below
+    // irregularities, so the string does not look machine-made:
+    radiusWobble: number; // how far the cable drifts in and out of the foliage surface
+    heightWobble: number; // how much the windings drift up and down (uneven spacing between windings)
+    spacingJitter: number; // 0 = bulbs exactly evenly spaced, 1 = each may move by up to half a gap
+    bulbScale: [min: number, max: number]; // random bulb size factor
   };
 } = {
   positionX: 4.4,
@@ -54,6 +63,14 @@ const tree: {
     color: "#ffd98a",
     startHeight: 0.5,
     endMargin: 0.25,
+    cableRadius: 0.012,
+    cableColor: "#2d3a30",
+    colors: ["#ffd98a", "#ffc673", "#fff0c4"],
+    seed: 3,
+    radiusWobble: 0.05,
+    heightWobble: 0.1,
+    spacingJitter: 0.6,
+    bulbScale: [0.8, 1.25],
   },
 };
 
