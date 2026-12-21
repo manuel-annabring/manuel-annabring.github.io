@@ -6,6 +6,8 @@ const snow: {
   centerZ: number; // z of the box center; positive = toward the camera (the box is centered on the column in x)
   size: { min: number; max: number }; // flake size range (random per flake)
   speed: { min: number; max: number }; // fall speed range in units per second (random per flake, gives depth)
+  drift: number; // constant sideways speed in units per second (slight)
+  sway: { amount: number; speed: number }; // swing width in units, swing speed in radians per second
   color: string;
   opacity: number;
   seed: number; // changes where the flakes are
@@ -15,6 +17,8 @@ const snow: {
   centerZ: 1,
   size: { min: 0.6, max: 1.6 },
   speed: { min: 0.2, max: 0.5 },
+  drift: 0.08,
+  sway: { amount: 0.15, speed: 0.8 },
   color: "#ffffff",
   opacity: 0.9,
   seed: 5,

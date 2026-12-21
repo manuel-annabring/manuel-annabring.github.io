@@ -20,17 +20,20 @@ export default function Snow() {
     const positions = new Float32Array(snow.count * 3);
     const sizes = new Float32Array(snow.count);
     const speeds = new Float32Array(snow.count);
+    const phases = new Float32Array(snow.count);
     for (let i = 0; i < snow.count; i++) {
       positions[i * 3] = (random() - 0.5) * snow.area.width;
       positions[i * 3 + 1] = roadTopY + random() * snow.area.height; // from the road surface upward
       positions[i * 3 + 2] = snow.centerZ + (random() - 0.5) * snow.area.depth;
       sizes[i] = snow.size.min + random() * (snow.size.max - snow.size.min);
       speeds[i] = snow.speed.min + random() * (snow.speed.max - snow.speed.min);
+      phases[i] = random() * Math.PI * 2;
     }
     const bufferGeometry = new BufferGeometry();
     bufferGeometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
     bufferGeometry.setAttribute("aSize", new Float32BufferAttribute(sizes, 1));
     bufferGeometry.setAttribute("aSpeed", new Float32BufferAttribute(speeds, 1));
+    bufferGeometry.setAttribute("aPhase", new Float32BufferAttribute(phases, 1));
     return bufferGeometry;
   }, [roadTopY]);
 
@@ -43,6 +46,10 @@ export default function Snow() {
       uTime: { value: 0 },
       uBaseY: { value: roadTopY },
       uHeight: { value: snow.area.height },
+      uWidth: { value: snow.area.width },
+      uDrift: { value: snow.drift },
+      uSwayAmount: { value: snow.sway.amount },
+      uSwaySpeed: { value: snow.sway.speed },
     }),
     [roadTopY],
   );
