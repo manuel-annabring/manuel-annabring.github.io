@@ -35,7 +35,7 @@ The scene is a single advertising column in an empty room. The goal is to place 
 - [x] 1. Ground: sidewalk, curb, road with center line, column at its new spot
 - [x] 2. Backdrop: building facades, street lamps, bench, trash can
 - [x] 3. Christmas tree with baubles and string lights, warm light
-- [ ] 4a. Snow: falling flakes (vertex shader)
+- [x] 4a. Snow: falling flakes (vertex shader)
 - [ ] 4b. Snow: snow cover on upward-facing surfaces (fragment shader)
 - [ ] 5. Pedestrians, including one stopping at a poster
 - [ ] 6. Atmosphere: haze and fade into darkness (fog), lighting polish, real lights only for the nearest lamps, performance check (especially mobile)
