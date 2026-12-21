@@ -9,6 +9,7 @@ import Layout from "./scene/Layout";
 import Lights from "./scene/Lights";
 import Shadows from "./scene/Shadows";
 import Street from "./street/Street";
+import ChristmasTree from "./tree/ChristmasTree";
 import useIntroCamera from "./scene/useIntroCamera";
 
 export default function Experience() {
@@ -26,6 +27,7 @@ export default function Experience() {
         <StreetLamps />
         <Benches />
         <TrashCans />
+        <ChristmasTree />
         <Column />
         <Content />
         <Shadows />
