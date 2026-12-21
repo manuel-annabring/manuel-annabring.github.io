@@ -1,39 +1,44 @@
-# CLAUDE.md – Arbeitsweise & Projektkontext
+# CLAUDE.md – Working Agreement & Project Context
 
-3D-Portfolio von Manuel Annabring: eine Litfaßsäule mit Postern (Three.js via React Three Fiber). Deployt per GitHub Pages (CI-Workflow im Repo).
+3D portfolio by Manuel Annabring: an advertising column (Litfaßsäule) covered in posters, built with Three.js via React Three Fiber. Deployed to GitHub Pages (CI workflow in the repo).
 
-## Arbeitsweise
+## Language
 
-- **Claude schreibt den Code**, Manuel liest mit, versteht und entscheidet. (Frühere Commits hat Manuel selbst geschrieben; ab jetzt gilt dieser Modus.)
-- **Kleine Iterationen**: pro Schritt aus `SPEC.md` ein Feature, klein genug, dass Diff und Szene in wenigen Minuten geprüft werden können.
-- **Pro Iteration**:
-  1. Schritt aus der Checkliste in `SPEC.md` nehmen.
-  2. Code schreiben und auf dem Arbeitsbranch committen.
-  3. Kurz erklären, was der Code macht und warum (Dateien, zentrale Ideen, besonders bei Shadern).
-  4. Screenshot der Szene liefern, wenn kein lokaler Browser verfügbar ist.
-  5. Auf Manuels Feedback warten, dann anpassen oder den Schritt in `SPEC.md` abhaken.
-- Nicht mehrere Checklistenpunkte auf einmal umsetzen. Keine ungefragten Refactorings.
-- Commits auf Deutsch oder Englisch im Stil der Historie (`feat:`, `perf:`, `ci:`). Kein PR ohne ausdrückliche Bitte.
+- **Everything in the repo is in English**: code, comments, identifiers, commit messages, docs (including this file and `SPEC.md`), PR text.
+- This applies regardless of the language used in chat or voice. Manuel may speak German; replies in chat can follow his language, but anything written to the repo stays English.
 
-## Tech-Stack
+## Working mode
 
-- Vite, React 19, `@react-three/fiber`, `@react-three/drei`, `three`, `leva` (Debug-Regler)
-- ESLint (`npm run lint`), Build mit `npm run build`, Dev-Server mit `npm run dev`
+- **Claude writes the code**; Manuel reads along, understands it and makes the decisions. (Earlier commits were written by Manuel himself; from now on this mode applies.)
+- **Small iterations**: one step from `SPEC.md` at a time, small enough that the diff and the scene can be reviewed in a few minutes.
+- **Per iteration**:
+  1. Pick the next step from the checklist in `SPEC.md`.
+  2. Write the code and commit it on the working branch.
+  3. Briefly explain what the code does and why (files, key ideas, especially for shaders).
+  4. Provide a screenshot of the scene when no local browser is available.
+  5. Wait for Manuel's feedback, then adjust, or tick the step off in `SPEC.md`.
+- Do not implement several checklist items at once. No unrequested refactoring.
+- Commit messages follow the history's style (`feat:`, `perf:`, `ci:`). No PR unless explicitly requested.
 
-## Projektaufbau (`src/`)
+## Tech stack
 
-- `App.jsx`, `Experience.jsx`, `main.jsx`: Einstieg und Canvas
-- `column/`: die Litfaßsäule (Körper, Kappe, Sockel, Config, Hook)
-- `content/`: Poster (Bild- und Textposter, Daten in `posters.js`, Layout in `posterConfig.js`) und barrierefreie Links
-- `scene/`: Licht, Schatten, Kamera-Intro, Controls, Layout, `sceneConfig.js`
-- `public/`: Poster als WebP, Font (Archivo Black), HDR-Umgebung, Papier-Textur
+- Vite, React 19, `@react-three/fiber`, `@react-three/drei`, `three`, `leva` (debug controls)
+- ESLint (`npm run lint`), build with `npm run build`, dev server with `npm run dev`
 
-## Konventionen
+## Project layout (`src/`)
 
-- Eine Komponente pro Datei, Konfigurationswerte in `*Config.js` statt hartcodiert.
-- Neue Szenenteile als eigener Ordner unter `src/` (z. B. `src/street/`, `src/snow/`), analog zu `column/`.
-- Shader als eigene Dateien/Module, mit kurzen Kommentaren, was jede Uniform und jeder Schritt tut.
-- Assets: Bilder als WebP, klein halten. Performance auf dem Handy zählt.
-- Zugänglichkeit der Links (`AccessibleLinks`) nicht verschlechtern.
-- Vor jedem Commit: `npm run lint`; vor größeren Schritten zusätzlich `npm run build`.
-- `package-lock.json` nicht durch `npm install` im Container verändern und committen (ältere npm-Versionen entfernen `libc`-Einträge). Bei ungewollter Änderung zurücksetzen.
+- `App.jsx`, `Experience.jsx`, `main.jsx`: entry point and canvas
+- `column/`: the advertising column (body, cap, base, config, hook)
+- `content/`: posters (image and text posters, data in `posters.js`, layout in `posterConfig.js`) and accessible links
+- `scene/`: lights, shadows, intro camera, controls, layout, `sceneConfig.js`
+- `public/`: posters as WebP, font (Archivo Black), HDR environment, paper texture
+
+## Conventions
+
+- One component per file; configuration values live in `*Config.js` instead of being hardcoded.
+- New scene parts get their own folder under `src/` (e.g. `src/street/`, `src/snow/`), like `column/`.
+- Shaders live in their own files/modules, with short comments explaining each uniform and step.
+- Assets: images as WebP, keep them small. Mobile performance matters.
+- Do not degrade the accessibility of the links (`AccessibleLinks`).
+- Before every commit run `npm run lint`; before larger steps also run `npm run build`.
+- Do not commit `package-lock.json` changes caused by `npm install` in the container (older npm versions strip `libc` entries). Revert unintended changes.

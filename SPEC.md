@@ -1,45 +1,45 @@
-# SPEC – Stadtszene mit Winterabend
+# SPEC – City scene on a winter evening
 
-## Ausgangslage
+## Starting point
 
-Die Szene besteht aus einer Litfaßsäule in einem leeren Raum. Ziel ist, sie als Teil einer kleinen Stadtszene einzuordnen, ohne dass sie überfüllt wirkt.
+The scene is a single advertising column in an empty room. The goal is to place it in a small city scene without making it feel crowded.
 
-## Stimmung
+## Mood
 
-- Ruhiger Winterabend kurz vor Weihnachten.
-- **Gedämpfte, cremige Farbwelt** passend zu den Postern.
-- Die Säule bleibt der **hellste und detailreichste Punkt** der Szene.
-- Warmes Licht (Laternen, Lichterkette) vor ansonsten gedämpfter Umgebung.
-- Lieber zu leer als zu voll.
+- A calm winter evening shortly before Christmas.
+- **Muted, creamy color palette** matching the posters.
+- The column stays the **brightest and most detailed point** of the scene.
+- Warm light (street lamps, string lights) against an otherwise muted environment.
+- Better too empty than too full.
 
-## Elemente
+## Elements
 
-- **Boden**: Gehsteig mit leicht erhöhter Bordsteinkante, dahinter Asphaltstraße mit gestrichelter Mittellinie. Die Säule steht am Rand des Gehsteigs.
-- **Kulisse**: schlichte Hausfassaden als Silhouetten im Hintergrund (wenig Detail), zwei Straßenlaternen, Bank, Mülleimer.
-- **Tannenbaum** am Gehsteig, geschmückt mit Kugeln und warmer Lichterkette.
-- **Schnee**, per Shader:
-  - Fallende Flocken: Partikel im Vertex-Shader, große weiße weiche Flocken, leicht unterschiedliche Größe und Fallgeschwindigkeit (Tiefenwirkung), langsame schwankende Bewegung, nur wenig Seitendrift, sanftes Ausblenden am Boden. Einige hundert bis wenige tausend Partikel.
-  - Schneedecke: Fragment-Shader, der auf allen nach oben zeigenden Flächen (Boden, Bank, Dächer) Weiß aufträgt (Normalen-basiert).
-  - Charakter: **sanft und ruhig**, kein Sturm.
-- **Fußgänger**: zwei bis drei einfache, stilisierte Figuren, die langsam am Gehsteig entlanglaufen; eine bleibt kurz stehen und betrachtet ein Poster.
-- **Atmosphäre**: leichter Dunst im Hintergrund, Feinschliff beim Licht.
+- **Ground**: sidewalk with a slightly raised curb, an asphalt road behind it with a dashed center line. The column stands at the edge of the sidewalk.
+- **Backdrop**: simple building facades as silhouettes in the background (little detail), two street lamps, a bench, a trash can.
+- **Christmas tree** on the sidewalk, decorated with baubles and warm string lights.
+- **Snow**, built with shaders:
+  - Falling flakes: particles animated in the vertex shader, large soft white flakes with slightly varying size and fall speed (for depth), slow swaying motion, only slight sideways drift, soft fade-out near the ground. A few hundred to a few thousand particles.
+  - Snow cover: a fragment shader that adds white on all upward-facing surfaces (ground, bench, roofs), driven by surface normals.
+  - Character: **gentle and calm**, no storm.
+- **Pedestrians**: two or three simple, stylized figures walking slowly along the sidewalk; one stops briefly to look at a poster.
+- **Atmosphere**: light haze in the background, lighting polish.
 
-## Nicht-Ziele
+## Non-goals
 
-- Keine fotorealistischen Modelle, kein dichtes Stadtgewimmel.
-- Kein Wind-/Schneesturm-Effekt.
+- No photorealistic models, no dense city bustle.
+- No wind or blizzard effect.
 
-## Checkliste (Reihenfolge der Umsetzung)
+## Checklist (implementation order)
 
-- [ ] 1. Boden: Gehsteig, Bordstein, Straße mit Mittellinie, Säule an neuem Platz
-- [ ] 2. Kulisse: Hausfassaden, Laternen, Bank, Mülleimer
-- [ ] 3. Tannenbaum mit Kugeln und Lichterkette, warmes Licht
-- [ ] 4a. Schnee: fallende Flocken (Vertex-Shader)
-- [ ] 4b. Schnee: Schneedecke auf nach oben zeigenden Flächen (Fragment-Shader)
-- [ ] 5. Fußgänger inkl. Stehenbleiben am Poster
-- [ ] 6. Atmosphäre: Dunst, Lichtfeinschliff, Performance-Check (vor allem mobil)
+- [ ] 1. Ground: sidewalk, curb, road with center line, column at its new spot
+- [ ] 2. Backdrop: building facades, street lamps, bench, trash can
+- [ ] 3. Christmas tree with baubles and string lights, warm light
+- [ ] 4a. Snow: falling flakes (vertex shader)
+- [ ] 4b. Snow: snow cover on upward-facing surfaces (fragment shader)
+- [ ] 5. Pedestrians, including one stopping at a poster
+- [ ] 6. Atmosphere: haze, lighting polish, performance check (especially mobile)
 
-## Offene Fragen
+## Open questions
 
-- Soll die Kamera/Intro-Animation an die größere Szene angepasst werden?
-- Sollen Orbit-Controls begrenzt werden, damit man nicht hinter die Kulisse schaut?
+- Should the camera / intro animation be adapted to the larger scene?
+- Should the orbit controls be limited so the viewer cannot look behind the backdrop?
