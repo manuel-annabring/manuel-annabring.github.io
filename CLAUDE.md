@@ -23,23 +23,25 @@
 
 ## Tech stack
 
-- Vite, React 19, `@react-three/fiber`, `@react-three/drei`, `three`, `leva` (debug controls)
-- ESLint (`npm run lint`), build with `npm run build`, dev server with `npm run dev`
+- Vite, React 19, TypeScript (strict), `@react-three/fiber`, `@react-three/drei`, `three`, `leva` (debug controls)
+- ESLint with `typescript-eslint` (`npm run lint`), type check with `npm run typecheck`, build with `npm run build`, dev server with `npm run dev`
 
 ## Project layout (`src/`)
 
-- `App.jsx`, `Experience.jsx`, `main.jsx`: entry point and canvas
+- `App.tsx`, `Experience.tsx`, `main.tsx`: entry point and canvas
 - `column/`: the advertising column (body, cap, base, config, hook)
-- `content/`: posters (image and text posters, data in `posters.js`, layout in `posterConfig.js`) and accessible links
-- `scene/`: lights, shadows, intro camera, controls, layout, `sceneConfig.js`
+- `content/`: posters (image and text posters, data in `posters.ts`, layout in `posterConfig.ts`) and accessible links
+- `scene/`: lights, shadows, intro camera, controls, layout, `sceneConfig.ts`
+- `street/`: the ground around the column (sidewalk, curb, road, center line, `streetConfig.ts`)
 - `public/`: posters as WebP, font (Archivo Black), HDR environment, paper texture
 
 ## Conventions
 
-- One component per file; configuration values live in `*Config.js` instead of being hardcoded.
+- One component per file; configuration values live in `*Config.ts` instead of being hardcoded.
 - New scene parts get their own folder under `src/` (e.g. `src/street/`, `src/snow/`), like `column/`.
 - Shaders live in their own files/modules, with short comments explaining each uniform and step.
 - Assets: images as WebP, keep them small. Mobile performance matters.
 - Do not degrade the accessibility of the links (`AccessibleLinks`).
-- Before every commit run `npm run lint`; before larger steps also run `npm run build`.
+- All code is TypeScript (`.ts` / `.tsx`); no new `.js` / `.jsx` files. Avoid `any`; give props and config objects real types.
+- Before every commit run `npm run lint` and `npm run typecheck`; before larger steps also run `npm run build`.
 - Do not commit `package-lock.json` changes caused by `npm install` in the container (older npm versions strip `libc` entries). Revert unintended changes.
