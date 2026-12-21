@@ -41,6 +41,8 @@ const tree: {
     innerRadius: number; // distance from the center to the notches between the points
     thickness: number;
     color: string;
+    rotationDegrees: number; // clockwise as seen from the front
+    sinkFactor: number; // height of the star's center above the tree tip, in outer radii (lower = deeper in the tip)
   };
   light: {
     position: [x: number, y: number, z: number]; // relative to the foot of the tree; outside the foliage so the cones' outer faces catch it
@@ -89,6 +91,8 @@ const tree: {
     innerRadius: 0.085,
     thickness: 0.05,
     color: "#ffe08a",
+    rotationDegrees: 15,
+    sinkFactor: 0.3,
   },
   light: {
     position: [0, 1.9, 1.1],

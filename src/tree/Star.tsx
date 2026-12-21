@@ -5,7 +5,7 @@ import tree from "./treeConfig";
 // The star on top of the tree: a five-pointed star outline, extruded into a thick flat shape.
 // The origin is the tip of the tree, the star faces +z (toward the street side).
 export default function Star() {
-  const { outerRadius, innerRadius, thickness, color } = tree.star;
+  const { outerRadius, innerRadius, thickness, color, rotationDegrees, sinkFactor } = tree.star;
 
   const geometry = useMemo(() => {
     // walk around the star alternating between outer and inner points (10 corners), starting with a point straight up
@@ -31,9 +31,10 @@ export default function Star() {
     return extruded;
   }, [outerRadius, innerRadius, thickness]);
 
-  // raise it so its lower points overlap the cone tip instead of floating above it
+  // the star's center sits a little above the tip, so its lower points stick into the cone instead of floating above it;
+  // a positive rotation turns it clockwise as seen from the front (rotation around z is counter-clockwise, hence the minus)
   return (
-    <mesh geometry={geometry} position-y={outerRadius * 0.7}>
+    <mesh geometry={geometry} position-y={outerRadius * sinkFactor} rotation-z={-(rotationDegrees * Math.PI) / 180}>
       {/* basic material: not affected by scene lights, so the star always looks lit */}
       <meshBasicMaterial color={color} toneMapped={false} />
     </mesh>
