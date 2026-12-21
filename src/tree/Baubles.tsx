@@ -44,9 +44,11 @@ export default function Baubles() {
         const radius = tier.radius * (1 - fraction) + config.radius * 0.6;
         // random color, but never the same as the previous bauble on this cone (or the first one, for the last bauble)
         const options = config.colors.filter((c) => c !== previousColor && (n < count - 1 || c !== firstColor));
-        const color = options[Math.floor(random() * options.length)];
-        if (n === 0) firstColor = color;
-        previousColor = color;
+        const randomColor = options[Math.floor(random() * options.length)];
+        if (n === 0) firstColor = randomColor;
+        previousColor = randomColor;
+        // hand-picked recolors for the top cone (applied after the random pick, so all other baubles stay as they are)
+        const color = (isTop && config.topTierRecolors[randomColor]) || randomColor;
         result.push({
           position: [Math.cos(angle) * radius, tier.y + fraction * tier.height, Math.sin(angle) * radius],
           color,

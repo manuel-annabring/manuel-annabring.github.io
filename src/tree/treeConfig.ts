@@ -17,6 +17,7 @@ const tree: {
     radius: number;
     colors: string[]; // each bauble picks one at random
     seed: number; // changes the arrangement
+    topTierRecolors: Record<string, string>; // top cone only: bauble color -> color it is shown in instead
   };
 } = {
   positionX: 4.4,
@@ -36,6 +37,7 @@ const tree: {
     radius: 0.07,
     colors: ["#d98aa8", "#e6c35c", "#efe6cf", "#2b3050"], // the poster palette: pink, yellow, cream, navy
     seed: 7,
+    topTierRecolors: { "#2b3050": "#d98aa8", "#d98aa8": "#e6c35c" }, // navy -> pink, pink -> yellow
   },
 };
 
