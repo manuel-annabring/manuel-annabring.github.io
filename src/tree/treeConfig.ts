@@ -36,6 +36,18 @@ const tree: {
     spacingJitter: number; // 0 = bulbs exactly evenly spaced, 1 = each may move by up to half a gap
     bulbScale: [min: number, max: number]; // random bulb size factor
   };
+  star: {
+    outerRadius: number; // distance from the center to the five points
+    innerRadius: number; // distance from the center to the notches between the points
+    thickness: number;
+    color: string;
+  };
+  light: {
+    position: [x: number, y: number, z: number]; // relative to the foot of the tree; outside the foliage so the cones' outer faces catch it
+    color: string;
+    intensity: number;
+    distance: number; // the light fades out completely at this distance
+  };
 } = {
   positionX: 4.4,
   distanceFromCurb: 3.1, // further onto the sidewalk than the bench and the trash can
@@ -71,6 +83,18 @@ const tree: {
     heightWobble: 0.1,
     spacingJitter: 0.6,
     bulbScale: [0.8, 1.25],
+  },
+  star: {
+    outerRadius: 0.2,
+    innerRadius: 0.085,
+    thickness: 0.05,
+    color: "#ffe08a",
+  },
+  light: {
+    position: [0, 1.9, 1.1],
+    color: "#ffb860",
+    intensity: 4,
+    distance: 5,
   },
 };
 

@@ -1,6 +1,7 @@
 import street from "../street/streetConfig";
 import useStreetLevels from "../street/useStreetLevels";
 import Baubles from "./Baubles";
+import Star from "./Star";
 import StringLights from "./StringLights";
 import Tree from "./Tree";
 import tree from "./treeConfig";
@@ -15,6 +16,11 @@ export default function ChristmasTree() {
       <Tree />
       <Baubles />
       <StringLights />
+      <group position-y={tree.height}>
+        <Star />
+      </group>
+      {/* a weak warm light next to the tree: the lit string of lights gives off a little glow */}
+      <pointLight position={tree.light.position} color={tree.light.color} intensity={tree.light.intensity} distance={tree.light.distance} decay={2} />
     </group>
   );
 }
