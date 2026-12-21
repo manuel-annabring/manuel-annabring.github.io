@@ -12,6 +12,12 @@ const tree: {
   radialSegments: number;
   foliageColor: string;
   trunkColor: string;
+  baubles: {
+    countAtBase: number; // baubles on the lowest cone; higher cones get fewer, in proportion to their radius
+    radius: number;
+    colors: string[]; // each bauble picks one at random
+    seed: number; // changes the arrangement
+  };
 } = {
   positionX: 4.4,
   distanceFromCurb: 3.1, // further onto the sidewalk than the bench and the trash can
@@ -25,6 +31,12 @@ const tree: {
   radialSegments: 16,
   foliageColor: "#5e7a62",
   trunkColor: "#6b5a47",
+  baubles: {
+    countAtBase: 9,
+    radius: 0.07,
+    colors: ["#d98aa8", "#e6c35c", "#efe6cf", "#2b3050"], // the poster palette: pink, yellow, cream, navy
+    seed: 7,
+  },
 };
 
 export default tree;
