@@ -14,7 +14,7 @@ const snow: {
   area: { width: 16, depth: 12, height: 8 },
   centerZ: 1,
   size: { min: 0.6, max: 1.6 },
-  speed: { min: 0.3, max: 0.8 },
+  speed: { min: 0.2, max: 0.5 },
   color: "#ffffff",
   opacity: 0.9,
   seed: 5,
