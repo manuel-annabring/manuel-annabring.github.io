@@ -19,6 +19,14 @@ const tree: {
     seed: number; // changes the arrangement
     topTierRecolors: Record<string, string>; // top cone only: bauble color -> color it is shown in instead
   };
+  stringLights: {
+    count: number; // bulbs along the whole string
+    turns: number; // how often the spiral winds around the tree
+    bulbRadius: number;
+    color: string;
+    startHeight: number; // height of the first bulb above the foot
+    endMargin: number; // how far below the tip the string ends
+  };
 } = {
   positionX: 4.4,
   distanceFromCurb: 3.1, // further onto the sidewalk than the bench and the trash can
@@ -38,6 +46,14 @@ const tree: {
     colors: ["#d98aa8", "#e6c35c", "#efe6cf", "#2b3050"], // the poster palette: pink, yellow, cream, navy
     seed: 7,
     topTierRecolors: { "#2b3050": "#d98aa8", "#d98aa8": "#e6c35c" }, // navy -> pink, pink -> yellow
+  },
+  stringLights: {
+    count: 70,
+    turns: 4,
+    bulbRadius: 0.035,
+    color: "#ffd98a",
+    startHeight: 0.5,
+    endMargin: 0.25,
   },
 };
 

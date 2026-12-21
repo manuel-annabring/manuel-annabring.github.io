@@ -22,3 +22,14 @@ export function getTreeTiers(): TreeTier[] {
     };
   });
 }
+
+// Distance from the trunk axis to the outer surface of the foliage at a given height.
+// Where cones overlap, the wider one is the one you see.
+export function getSurfaceRadius(y: number): number {
+  let radius = 0;
+  for (const tier of getTreeTiers()) {
+    const fraction = (y - tier.y) / tier.height; // 0 = cone bottom, 1 = tip
+    if (fraction >= 0 && fraction <= 1) radius = Math.max(radius, tier.radius * (1 - fraction));
+  }
+  return radius;
+}

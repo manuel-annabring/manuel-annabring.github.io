@@ -1,6 +1,7 @@
 import street from "../street/streetConfig";
 import useStreetLevels from "../street/useStreetLevels";
 import Baubles from "./Baubles";
+import StringLights from "./StringLights";
 import Tree from "./Tree";
 import tree from "./treeConfig";
 
@@ -13,6 +14,7 @@ export default function ChristmasTree() {
     <group position={[tree.positionX, sidewalkTopY, z]}>
       <Tree />
       <Baubles />
+      <StringLights />
     </group>
   );
 }
