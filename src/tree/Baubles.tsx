@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Color, InstancedMesh, Object3D } from "three";
-import { createRandom } from "./random";
+import { createRandom } from "../utils/random";
 import tree from "./treeConfig";
 import { getTreeTiers } from "./treeTiers";
 

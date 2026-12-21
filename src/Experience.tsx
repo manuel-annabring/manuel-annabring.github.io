@@ -10,6 +10,7 @@ import Lights from "./scene/Lights";
 import Shadows from "./scene/Shadows";
 import Street from "./street/Street";
 import ChristmasTree from "./tree/ChristmasTree";
+import Snow from "./snow/Snow";
 import useIntroCamera from "./scene/useIntroCamera";
 
 export default function Experience() {
@@ -31,6 +32,7 @@ export default function Experience() {
         <Column />
         <Content />
         <Shadows />
+        <Snow />
       </Layout>
     </>
   );

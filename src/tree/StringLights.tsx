@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { CatmullRomCurve3, Color, InstancedMesh, Object3D, TubeGeometry, Vector3 } from "three";
-import { createRandom } from "./random";
+import { createRandom } from "../utils/random";
 import tree from "./treeConfig";
 import { getSurfaceRadius } from "./treeTiers";
 
