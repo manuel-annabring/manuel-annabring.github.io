@@ -1,3 +1,4 @@
+import Backdrop from "./backdrop/Backdrop";
 import Column from "./column/Column";
 import Content from "./content/Content";
 import Controls from "./scene/Controls";
@@ -18,6 +19,7 @@ export default function Experience() {
 
       <Layout>
         <Street />
+        <Backdrop />
         <Column />
         <Content />
         <Shadows />

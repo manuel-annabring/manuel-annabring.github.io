@@ -1,17 +1,11 @@
-import useColumn from "../column/useColumn";
 import CenterLine from "./CenterLine";
 import Curb from "./Curb";
 import Road from "./Road";
 import Sidewalk from "./Sidewalk";
-import street from "./streetConfig";
+import useStreetLevels from "./useStreetLevels";
 
 export default function Street() {
-  const { bottomY, base } = useColumn();
-
-  // z of the curb's outer edge (road side), measured from the column axis
-  const curbEdgeZ = -(base.radius + street.curb.offsetFromColumn);
-  const sidewalkTopY = bottomY - street.groundGap;
-  const roadTopY = sidewalkTopY - street.curb.height;
+  const { curbEdgeZ, sidewalkTopY, roadTopY } = useStreetLevels();
 
   return (
     <group>
