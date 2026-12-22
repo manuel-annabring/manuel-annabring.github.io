@@ -1,12 +1,17 @@
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
+import { useRef, type RefObject } from "react";
 import type { Group } from "three";
 import pedestrian from "./pedestrianConfig";
 
 // One figure. The origin is between its feet on the ground; it faces +z.
 // Legs and arms hang inside groups placed at the hip and shoulder, so they swing around those points.
-// speed: how fast the figure is moved (units per second); the step rhythm follows from it.
-export default function Pedestrian({ speed }: { speed: number }) {
+// motion: written every frame by whoever moves the figure; the step rhythm follows from it.
+export type PedestrianMotion = {
+  distance: number; // ground covered so far (stands still while the figure does)
+  stride: number; // 0 = standing, 1 = full swing
+};
+
+export default function Pedestrian({ motion }: { motion: RefObject<PedestrianMotion> }) {
   const { swing, leg, torso, arm, head, scarf, colors } = pedestrian;
   const bodyRef = useRef<Group>(null);
   const legRefs = useRef<(Group | null)[]>([]);
@@ -20,9 +25,9 @@ export default function Pedestrian({ speed }: { speed: number }) {
   // ground covered by one step, so that the feet do not appear to slide
   const stepLength = 2 * leg.length * Math.sin(swing.leg);
 
-  useFrame((state) => {
+  useFrame(() => {
     // half a sine wave (PI) per step
-    const wave = Math.sin((state.clock.elapsedTime * speed * Math.PI) / stepLength);
+    const wave = Math.sin((motion.current.distance * Math.PI) / stepLength) * motion.current.stride;
     // left and right move in opposite directions, and each arm opposite to the leg on its side
     [-1, 1].forEach((side, i) => {
       const legRef = legRefs.current[i];

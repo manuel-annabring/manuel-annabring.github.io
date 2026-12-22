@@ -6,6 +6,13 @@ const pedestrian = {
     range: 18, // walks from -range to +range, then starts over
     speed: 0.6, // units per second, a calm stroll
   },
+  // the stop in front of the column: left of it as seen from the start camera, so no poster is hidden there
+  stop: {
+    x: -0.9,
+    turnTime: 1, // seconds to turn toward the column, and again to turn back
+    lookTime: 4, // seconds looking at the posters
+    settleTime: 0.5, // seconds over which the legs come to rest and start again
+  },
   swing: { leg: 0.4, arm: 0.35 }, // how far legs and arms swing forward and back (radians)
   leg: { radius: 0.085, length: 0.75, spacing: 0.12 }, // spacing: distance of each leg from the middle
   torso: { radius: 0.23, length: 0.4 }, // a capsule: length of the straight part
