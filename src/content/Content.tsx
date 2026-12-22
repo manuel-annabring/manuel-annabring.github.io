@@ -8,7 +8,7 @@ import TextPoster from "./TextPoster";
 export default function Content() {
   const { body } = useColumn();
 
-  const normalMapTexture = useTexture("/textures/Paper005_1K-JPG_NormalGL.jpg");
+  const normalMapTexture = useTexture("/textures/paper-normal-512.webp");
 
   return posters.map((poster) => {
     const { type, id, layer = 1 } = poster;
