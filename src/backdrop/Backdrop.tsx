@@ -15,7 +15,7 @@ export default function Backdrop() {
         // left edge = start of the row + widths of all buildings before this one
         const widthBefore = backdrop.facades.slice(0, index).reduce((sum, f) => sum + f.width, 0);
         const x = -totalWidth / 2 + widthBefore + facade.width / 2;
-        return <Facade key={index} x={x} {...facade} baseY={roadTopY} frontZ={frontZ} seed={index * 7.31} />;
+        return <Facade key={index} x={x} {...facade} baseY={roadTopY} frontZ={frontZ} />;
       })}
     </group>
   );
