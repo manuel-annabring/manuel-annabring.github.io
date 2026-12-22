@@ -1,20 +1,49 @@
+import { useFrame } from "@react-three/fiber";
+import { useRef } from "react";
+import type { Group } from "three";
 import pedestrian from "./pedestrianConfig";
 
 // One figure. The origin is between its feet on the ground; it faces +z.
-// Legs and arms hang inside groups placed at the hip and shoulder, so they can swing around those points later.
-export default function Pedestrian() {
-  const { leg, torso, arm, head, scarf, colors } = pedestrian;
+// Legs and arms hang inside groups placed at the hip and shoulder, so they swing around those points.
+// speed: how fast the figure is moved (units per second); the step rhythm follows from it.
+export default function Pedestrian({ speed }: { speed: number }) {
+  const { swing, leg, torso, arm, head, scarf, colors } = pedestrian;
+  const bodyRef = useRef<Group>(null);
+  const legRefs = useRef<(Group | null)[]>([]);
+  const armRefs = useRef<(Group | null)[]>([]);
   const hipY = leg.length;
   const torsoHeight = torso.length + 2 * torso.radius;
   const torsoY = hipY + torsoHeight / 2 - 0.08; // sinks a little over the legs
   const neckY = torsoY + torsoHeight / 2;
   const shoulderY = neckY - torso.radius * 0.7;
   const headY = neckY + head.radius * 0.8;
+  // ground covered by one step, so that the feet do not appear to slide
+  const stepLength = 2 * leg.length * Math.sin(swing.leg);
+
+  useFrame((state) => {
+    // half a sine wave (PI) per step
+    const wave = Math.sin((state.clock.elapsedTime * speed * Math.PI) / stepLength);
+    // left and right move in opposite directions, and each arm opposite to the leg on its side
+    [-1, 1].forEach((side, i) => {
+      const legRef = legRefs.current[i];
+      const armRef = armRefs.current[i];
+      if (legRef) legRef.rotation.x = side * wave * swing.leg;
+      if (armRef) armRef.rotation.x = -side * wave * swing.arm;
+    });
+    // a tilted leg reaches less far down: lower the whole body by that difference (the walking bob)
+    if (bodyRef.current) bodyRef.current.position.y = leg.length * (Math.cos(wave * swing.leg) - 1);
+  });
 
   return (
-    <group>
-      {[-1, 1].map((side) => (
-        <group key={side} position={[side * leg.spacing, hipY, 0]}>
+    <group ref={bodyRef}>
+      {[-1, 1].map((side, i) => (
+        <group
+          key={side}
+          ref={(group) => {
+            legRefs.current[i] = group;
+          }}
+          position={[side * leg.spacing, hipY, 0]}
+        >
           <mesh position-y={-leg.length / 2}>
             <capsuleGeometry args={[leg.radius, leg.length - 2 * leg.radius, 4, 12]} />
             <meshStandardMaterial color={colors.trousers} roughness={0.9} />
@@ -27,8 +56,15 @@ export default function Pedestrian() {
         <meshStandardMaterial color={colors.coat} roughness={0.9} />
       </mesh>
 
-      {[-1, 1].map((side) => (
-        <group key={side} position={[side * torso.radius, shoulderY, 0]} rotation-z={side * arm.spread}>
+      {[-1, 1].map((side, i) => (
+        <group
+          key={side}
+          ref={(group) => {
+            armRefs.current[i] = group;
+          }}
+          position={[side * torso.radius, shoulderY, 0]}
+          rotation-z={side * arm.spread}
+        >
           <mesh position-y={-arm.length / 2}>
             <capsuleGeometry args={[arm.radius, arm.length - 2 * arm.radius, 4, 12]} />
             <meshStandardMaterial color={colors.coat} roughness={0.9} />

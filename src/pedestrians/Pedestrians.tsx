@@ -21,7 +21,7 @@ export default function Pedestrians() {
   return (
     // rotation: the figure faces +z by itself, a quarter turn makes it face +x (the walking direction)
     <group ref={walkerRef} position={[startX, sidewalkTopY, z]} rotation-y={Math.PI / 2}>
-      <Pedestrian />
+      <Pedestrian speed={speed} />
     </group>
   );
 }
