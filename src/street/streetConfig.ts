@@ -2,7 +2,7 @@
 // Layout along z: sidewalk (front, toward the camera) -> step down at z = -curbOffset -> road (behind the column).
 const street = {
   groundGap: 0.01, // sidewalk surface sits this far below the column bottom (keeps the contact shadow from z-fighting)
-  length: 60, // extent along x, wide enough to never see the end while orbiting
+  length: 46, // extent along x; the ends disappear in the fog
   slabThickness: 0.5, // sidewalk and road are slabs; only the top face is ever visible
 
   sidewalk: {
