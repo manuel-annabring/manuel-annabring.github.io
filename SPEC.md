@@ -38,7 +38,7 @@ The scene is a single advertising column in an empty room. The goal is to place 
 - [x] 4a. Snow: falling flakes (vertex shader)
 - [x] 4b. Snow: snow cover on upward-facing surfaces (fragment shader)
 - [x] 5. Pedestrians, including one stopping at a poster
-- [ ] 6. Atmosphere: haze and fade into darkness (fog), lighting polish, real lights only for the nearest lamps, performance check (especially mobile)
+- [x] 6. Atmosphere: haze and fade into darkness (fog), lighting polish, real lights only for the nearest lamps, performance check (especially mobile)
 
 ## Open questions
 
