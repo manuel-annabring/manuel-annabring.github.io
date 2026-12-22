@@ -6,7 +6,7 @@ const street = {
   slabThickness: 0.5, // sidewalk and road are slabs; only the top face is ever visible
 
   sidewalk: {
-    depth: 10, // from the curb zone toward the camera
+    depth: 24, // from the curb zone toward the camera; long enough that its edge disappears in the fog
     color: "#958d7f", // darker than the snow, so the patches read
   },
 
