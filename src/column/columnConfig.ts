@@ -1,4 +1,5 @@
 const column = {
+  color: "#3f4a44", // dark grey-green; a first value, to be fine-tuned later
   body: {
     radius: 1,
     height: 3.5,

@@ -1,3 +1,4 @@
+import column from "./columnConfig";
 import useColumn from "./useColumn";
 
 export default function ColumnBody() {
@@ -5,7 +6,7 @@ export default function ColumnBody() {
   return (
     <mesh>
       <cylinderGeometry args={[body.radius, body.radius, body.height, body.radialSegments]} />
-      <meshStandardMaterial />
+      <meshStandardMaterial color={column.color} />
     </mesh>
   );
 }
