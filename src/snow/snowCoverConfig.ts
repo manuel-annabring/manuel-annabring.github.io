@@ -13,10 +13,18 @@ const snowCover = {
     coverage: 0.4, // less than on the ground, so the green stays visible
     patchScale: 3, // smaller patches: the tree is narrow
   },
-  // Only a thin, patchy dusting on the road: traffic keeps it mostly clear.
+  // The road: tyres keep the wheel tracks almost clear, snow stays between them and at the edges.
   road: {
-    coverage: 0.25,
+    coverage: 0.45, // between the tracks
     patchScale: 1.6,
+    tracks: {
+      spread: 0.75, // distance of each wheel track from the middle of its lane
+      halfWidth: 0.4, // half the width of one wheel track
+      strength: 0.9, // how much of the snow a track removes (0..1)
+      edgeExtra: 0.3, // additional coverage toward the curb and the far side
+      stretch: 4, // patches are this many times longer in driving direction (x)
+      variation: 0.7, // how much the coverage differs from section to section
+    },
   },
 };
 
