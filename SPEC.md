@@ -61,3 +61,4 @@ Ideas outside the city scene. Not part of the core; pick them up deliberately.
 - Loading state while the scene loads: HTML overlay via drei's `<Loader />` / `useProgress`, or a 3D `<Text>Loading...</Text>` fallback via an explicit `<Suspense>`. Deferred for now.
 - Decide whether to tighten camera `near`/`far` (still the three.js defaults, 0.1 / 1000) for more depth precision, especially if `layerStep` shrinks or flicker appears. Becomes more relevant as the scene grows.
 - Code-split the JS bundle. The bundle (1.5 MB raw / 447 KB gzipped) is the single heaviest asset, bigger than all images combined. Candidate: lazy-load `leva` (dev-only debug UI) via `React.lazy`.
+- Give the snow cover real depth: displace upward-facing vertices in the vertex shader (the slabs need more subdivisions for this). The cover from step 4b only changes the color.
