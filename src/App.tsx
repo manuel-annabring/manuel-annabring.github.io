@@ -10,7 +10,7 @@ export default function App() {
       <Canvas
         className="r3f"
         camera={{
-          fov: 35,
+          fov: sceneConfig.fov,
           position: sceneConfig.cameraStartPosition,
         }}
       >

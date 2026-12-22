@@ -3,12 +3,10 @@ import { useControls } from "../utils/debugControls";
 import { useRef } from "react";
 import type { Fog } from "three";
 import atmosphere from "./atmosphereConfig";
-import useContentScale from "./useContentScale";
 
 // The background color and a fog of the same color.
 export default function Atmosphere() {
   const fogRef = useRef<Fog>(null);
-  const contentScale = useContentScale();
   const { color, fogStart, fogEnd } = useControls("Atmosphere", {
     color: atmosphere.color,
     fogStart: { value: atmosphere.fogStart, min: 0, max: 20, step: 0.5 },
@@ -19,9 +17,8 @@ export default function Atmosphere() {
   useFrame((state) => {
     if (!fogRef.current) return;
     const columnDistance = state.camera.position.length(); // the column is at the origin
-    // on narrow screens the content is scaled down, and the fog with it
-    fogRef.current.near = columnDistance + fogStart * contentScale;
-    fogRef.current.far = columnDistance + fogEnd * contentScale;
+    fogRef.current.near = columnDistance + fogStart;
+    fogRef.current.far = columnDistance + fogEnd;
   });
 
   return (

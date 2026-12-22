@@ -6,7 +6,7 @@ import StreetLamps from "./props/StreetLamps";
 import TrashCans from "./props/TrashCans";
 import Atmosphere from "./scene/Atmosphere";
 import Controls from "./scene/Controls";
-import Layout from "./scene/Layout";
+import ResponsiveFov from "./scene/ResponsiveFov";
 import Lights from "./scene/Lights";
 import Street from "./street/Street";
 import ChristmasTree from "./tree/ChristmasTree";
@@ -19,22 +19,21 @@ export default function Experience() {
 
   return (
     <>
+      <ResponsiveFov />
       <Atmosphere />
       <Lights />
       {introIsFinished && <Controls />}
 
-      <Layout>
-        <Street />
-        <Backdrop />
-        <StreetLamps />
-        <Benches />
-        <TrashCans />
-        <ChristmasTree />
-        <Pedestrians />
-        <Column />
-        <Content />
-        <Snow />
-      </Layout>
+      <Street />
+      <Backdrop />
+      <StreetLamps />
+      <Benches />
+      <TrashCans />
+      <ChristmasTree />
+      <Pedestrians />
+      <Column />
+      <Content />
+      <Snow />
     </>
   );
 }
