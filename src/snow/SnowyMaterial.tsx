@@ -1,11 +1,16 @@
 import type { ThreeElements } from "@react-three/fiber";
 import { useControls } from "leva";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import snowCover from "./snowCoverConfig";
-import addSnowCover, { snowCoverUniforms } from "./snowCoverShader";
+import createSnowCover, { snowCoverUniforms, type SnowCoverOverrides } from "./snowCoverShader";
 
-// A meshStandardMaterial with snow on its upward-facing sides. Takes the same props.
-export default function SnowyMaterial(props: ThreeElements["meshStandardMaterial"]) {
+type SnowyMaterialProps = ThreeElements["meshStandardMaterial"] & { snow?: SnowCoverOverrides };
+
+// A meshStandardMaterial with snow on its upward-facing sides. Takes the same props,
+// plus `snow` to change the snow values for this material only.
+export default function SnowyMaterial({ snow, ...props }: SnowyMaterialProps) {
+  const addSnow = useMemo(() => createSnowCover(snow), [snow]);
+
   const { coverage, patchScale, edgeSoftness } = useControls("Snow cover", {
     coverage: { value: snowCover.coverage, min: 0, max: 1, step: 0.01 },
     patchScale: { value: snowCover.patchScale, min: 0.1, max: 4, step: 0.1 },
@@ -18,5 +23,5 @@ export default function SnowyMaterial(props: ThreeElements["meshStandardMaterial
     snowCoverUniforms.uSnowEdgeSoftness.value = edgeSoftness;
   }, [coverage, patchScale, edgeSoftness]);
 
-  return <meshStandardMaterial {...props} onBeforeCompile={addSnowCover} />;
+  return <meshStandardMaterial {...props} onBeforeCompile={addSnow} />;
 }

@@ -1,5 +1,7 @@
 import { useMemo } from "react";
 import { ConeGeometry } from "three";
+import snowCover from "../snow/snowCoverConfig";
+import SnowyMaterial from "../snow/SnowyMaterial";
 import { createRandom } from "../utils/random";
 import tree from "./treeConfig";
 import { getTreeTiers } from "./treeTiers";
@@ -43,7 +45,7 @@ export default function Tree() {
       </mesh>
       {cones.map(({ geometry, tier, color, rotation }, i) => (
         <mesh key={i} geometry={geometry} position-y={tier.y + tier.height / 2} rotation-y={rotation}>
-          <meshStandardMaterial color={color} roughness={0.9} flatShading />
+          <SnowyMaterial color={color} roughness={0.9} flatShading snow={snowCover.tree} />
         </mesh>
       ))}
     </group>

@@ -6,6 +6,13 @@ const snowCover = {
   coverage: 0.65, // roughly how much of a flat surface is covered (0 = none, 1 = all)
   patchScale: 0.9, // noise cells per scene unit: higher = smaller patches
   edgeSoftness: 0.15, // width of the transition at the patch edges (in noise values)
+  // The tree cones are steep (normal.y is only about 0.3 to 0.7), so they need their own values.
+  tree: {
+    minUp: 0.1,
+    fullUp: 1,
+    coverage: 0.4, // less than on the ground, so the green stays visible
+    patchScale: 3, // smaller patches: the tree is narrow
+  },
 };
 
 export default snowCover;

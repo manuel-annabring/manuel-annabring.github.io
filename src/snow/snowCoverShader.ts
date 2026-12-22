@@ -29,10 +29,18 @@ const noiseFunctions = `
   }
 `;
 
+// Values a single material can set differently from the shared ones.
+export type SnowCoverOverrides = { minUp?: number; fullUp?: number; coverage?: number; patchScale?: number };
+
 // Adds the snow cover to a MeshStandardMaterial: three.js hands us its shader source as text
 // right before compiling, and we insert a few lines. Lighting and shadows stay untouched.
-export default function addSnowCover(shader: WebGLProgramParametersWithUniforms) {
+function addSnowCover(shader: WebGLProgramParametersWithUniforms, { minUp, fullUp, coverage, patchScale }: SnowCoverOverrides) {
   Object.assign(shader.uniforms, snowCoverUniforms);
+  // an override gets its own uniform, everything else stays shared
+  if (minUp !== undefined) shader.uniforms.uSnowMinUp = { value: minUp };
+  if (fullUp !== undefined) shader.uniforms.uSnowFullUp = { value: fullUp };
+  if (coverage !== undefined) shader.uniforms.uSnowCoverage = { value: coverage };
+  if (patchScale !== undefined) shader.uniforms.uSnowPatchScale = { value: patchScale };
 
   // vertex shader: pass the surface normal and position in world space on to the fragment shader
   shader.vertexShader = shader.vertexShader
@@ -85,4 +93,9 @@ export default function addSnowCover(shader: WebGLProgramParametersWithUniforms)
 
       diffuseColor.rgb = mix(diffuseColor.rgb, uSnowColor, snowUp * patches);`,
     );
+}
+
+// Returns the onBeforeCompile function for one material.
+export default function createSnowCover(overrides: SnowCoverOverrides = {}) {
+  return (shader: WebGLProgramParametersWithUniforms) => addSnowCover(shader, overrides);
 }
