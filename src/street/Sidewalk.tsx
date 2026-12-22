@@ -1,3 +1,4 @@
+import SnowyMaterial from "../snow/SnowyMaterial";
 import street from "./streetConfig";
 
 export default function Sidewalk({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: number }) {
@@ -9,7 +10,7 @@ export default function Sidewalk({ topY, curbEdgeZ }: { topY: number; curbEdgeZ:
   return (
     <mesh position={[0, topY - street.slabThickness / 2, centerZ]}>
       <boxGeometry args={[street.length, street.slabThickness, depth]} />
-      <meshStandardMaterial color={color} />
+      <SnowyMaterial color={color} />
     </mesh>
   );
 }
