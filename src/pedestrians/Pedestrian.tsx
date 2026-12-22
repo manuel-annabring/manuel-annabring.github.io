@@ -1,7 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef, type RefObject } from "react";
 import type { Group } from "three";
-import pedestrian from "./pedestrianConfig";
+import pedestrian, { type PedestrianColors } from "./pedestrianConfig";
 
 // One figure. The origin is between its feet on the ground; it faces +z.
 // Legs and arms hang inside groups placed at the hip and shoulder, so they swing around those points.
@@ -11,8 +11,10 @@ export type PedestrianMotion = {
   stride: number; // 0 = standing, 1 = full swing
 };
 
-export default function Pedestrian({ motion }: { motion: RefObject<PedestrianMotion> }) {
-  const { swing, leg, torso, arm, head, scarf, colors } = pedestrian;
+type PedestrianProps = { motion: RefObject<PedestrianMotion>; colors: PedestrianColors };
+
+export default function Pedestrian({ motion, colors }: PedestrianProps) {
+  const { swing, leg, torso, arm, head, scarf, skinColor } = pedestrian;
   const bodyRef = useRef<Group>(null);
   const legRefs = useRef<(Group | null)[]>([]);
   const armRefs = useRef<(Group | null)[]>([]);
@@ -90,7 +92,7 @@ export default function Pedestrian({ motion }: { motion: RefObject<PedestrianMot
 
       <mesh position-y={headY}>
         <sphereGeometry args={[head.radius, 24, 16]} />
-        <meshStandardMaterial color={colors.skin} roughness={0.8} />
+        <meshStandardMaterial color={skinColor} roughness={0.8} />
       </mesh>
 
       {/* beanie: the upper part of a slightly larger sphere, plus a pompom */}
