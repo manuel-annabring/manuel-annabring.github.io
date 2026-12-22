@@ -1,5 +1,5 @@
 import { OrbitControls } from "@react-three/drei";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import { MathUtils } from "three";
 
 export default function Controls() {

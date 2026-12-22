@@ -1,8 +1,8 @@
 import { Canvas } from "@react-three/fiber";
-import { Leva } from "leva";
 import AccessibleLinks from "./content/AccessibleLinks";
 import Experience from "./Experience";
 import sceneConfig from "./scene/sceneConfig";
+import DebugPanel from "./utils/DebugPanel";
 
 export default function App() {
   return (
@@ -16,7 +16,7 @@ export default function App() {
       >
         <Experience />
       </Canvas>
-      <Leva hidden={!window.location.hash.includes("#debug")} />
+      <DebugPanel />
       <AccessibleLinks />
     </>
   );

@@ -1,5 +1,5 @@
 import { Environment } from "@react-three/drei";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import light from "./lightConfig";
 
 export default function Lights() {

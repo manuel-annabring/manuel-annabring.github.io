@@ -1,5 +1,5 @@
 import { useFrame } from "@react-three/fiber";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import { useRef } from "react";
 import type { Fog } from "three";
 import atmosphere from "./atmosphereConfig";

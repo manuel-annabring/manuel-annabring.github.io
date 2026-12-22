@@ -1,4 +1,4 @@
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import column from "./columnConfig";
 
 export default function useColumn() {

@@ -1,5 +1,5 @@
 import { useFrame, useThree } from "@react-three/fiber";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import { useMemo, useRef } from "react";
 import { BufferGeometry, Color, Float32BufferAttribute, ShaderMaterial } from "three";
 import useStreetLevels from "../street/useStreetLevels";

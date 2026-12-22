@@ -1,6 +1,6 @@
 import { useTexture } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import { useLayoutEffect, useMemo } from "react";
 import { MathUtils, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
 import type { Texture } from "three";

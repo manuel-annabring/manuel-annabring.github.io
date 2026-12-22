@@ -1,5 +1,5 @@
 import type { ThreeElements } from "@react-three/fiber";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 import { useEffect, useMemo } from "react";
 import snowCover from "./snowCoverConfig";
 import createSnowCover, { snowCoverUniforms, type SnowCoverOverrides } from "./snowCoverShader";

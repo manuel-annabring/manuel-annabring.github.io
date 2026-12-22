@@ -1,5 +1,5 @@
 import { useThree } from "@react-three/fiber";
-import { useControls } from "leva";
+import { useControls } from "../utils/debugControls";
 
 // Factor that shrinks the content on narrow viewports (portrait) so it never exceeds the visible width.
 export default function useContentScale() {
