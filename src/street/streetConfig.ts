@@ -1,20 +1,20 @@
 // All street measurements are in scene units (the column body is 2 units wide).
-// Layout along z: sidewalk (front, toward the camera) -> curb at z = -curbOffset -> road (behind the column).
+// Layout along z: sidewalk (front, toward the camera) -> step down at z = -curbOffset -> road (behind the column).
 const street = {
   groundGap: 0.01, // sidewalk surface sits this far below the column bottom (keeps the contact shadow from z-fighting)
   length: 60, // extent along x, wide enough to never see the end while orbiting
   slabThickness: 0.5, // sidewalk and road are slabs; only the top face is ever visible
 
   sidewalk: {
-    depth: 10, // from the curb toward the camera
+    depth: 10, // from the curb zone toward the camera
     color: "#958d7f", // darker than the snow, so the patches read
   },
 
+  // the edge of the sidewalk along the road; lamps, bench, bin and tree are placed relative to it
   curb: {
     offsetFromColumn: 1.5, // gap between the column base edge and the curb
     width: 0.25,
     height: 0.15, // how far the sidewalk rises above the road
-    color: "#a39c8e", // clearly darker than the snow on it
   },
 
   road: {

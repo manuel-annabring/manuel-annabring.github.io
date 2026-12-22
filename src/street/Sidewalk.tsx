@@ -2,10 +2,10 @@ import SnowyMaterial from "../snow/SnowyMaterial";
 import street from "./streetConfig";
 
 export default function Sidewalk({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: number }) {
-  const { depth, color } = street.sidewalk;
-  // starts where the curb ends, so the two slabs touch but never overlap (overlapping faces cause z-fighting)
-  const startZ = curbEdgeZ + street.curb.width;
-  const centerZ = startZ + depth / 2;
+  const { color } = street.sidewalk;
+  // reaches right to the road; its side face is the step down (there is no separate curb stone)
+  const depth = street.curb.width + street.sidewalk.depth;
+  const centerZ = curbEdgeZ + depth / 2;
 
   return (
     <mesh position={[0, topY - street.slabThickness / 2, centerZ]}>
