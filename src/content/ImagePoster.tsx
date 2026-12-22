@@ -62,6 +62,10 @@ export default function ImagePoster({ poster, radius, normalMapTexture }: ImageP
         <cylinderGeometry args={[radius, radius, height, radialSegments, 1, true, -thetaLength / 2, thetaLength]} />
         <meshStandardMaterial
           map={texture}
+          // lit from within, like an illuminated advertising column
+          emissive="#ffffff"
+          emissiveMap={texture}
+          emissiveIntensity={posterConfig.glow}
           normalMap={normalMapTextureClone}
           normalScale={new Vector2(normalScale, normalScale)}
         />
