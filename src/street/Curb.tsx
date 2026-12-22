@@ -1,3 +1,4 @@
+import SnowyMaterial from "../snow/SnowyMaterial";
 import street from "./streetConfig";
 
 // The curb stone is the lighter strip at the sidewalk's road-side edge. Its side face drops down to the road.
@@ -10,7 +11,7 @@ export default function Curb({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: num
   return (
     <mesh position={[0, topY - totalHeight / 2, centerZ]}>
       <boxGeometry args={[street.length, totalHeight, width]} />
-      <meshStandardMaterial color={color} />
+      <SnowyMaterial color={color} />
     </mesh>
   );
 }

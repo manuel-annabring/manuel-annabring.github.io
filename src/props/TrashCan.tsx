@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { DoubleSide, LatheGeometry, Vector2 } from "three";
+import SnowyMaterial from "../snow/SnowyMaterial";
 import trashCan from "./trashCanConfig";
 
 // One trash can: a tapered body, a lid ring with an opening, and a dark disc inside the opening.
@@ -31,7 +32,7 @@ export default function TrashCan() {
       </mesh>
       {/* lid ring (double sided so the inner wall of the opening is always drawn) */}
       <mesh position-y={bodyHeight} geometry={lidGeometry}>
-        <meshStandardMaterial color={lidColor} roughness={0.6} metalness={0.3} side={DoubleSide} />
+        <SnowyMaterial color={lidColor} roughness={0.6} metalness={0.3} side={DoubleSide} />
       </mesh>
       {/* dark disc inside the opening, so it reads as a hole */}
       <mesh position-y={bodyHeight + 0.002} rotation-x={-Math.PI / 2}>
