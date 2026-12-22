@@ -77,8 +77,9 @@ export default function Pedestrian({ speed }: { speed: number }) {
         <torusGeometry args={[scarf.radius, scarf.thickness, 10, 24]} />
         <meshStandardMaterial color={colors.scarf} roughness={1} />
       </mesh>
-      <mesh position={[0.07, neckY - 0.2, torso.radius]}>
-        <boxGeometry args={[0.1, 0.3, 0.04]} />
+      {/* the loose end leans back at the top, following the rounded shoulder of the coat */}
+      <mesh position={[0.06, neckY - 0.2, torso.radius - 0.015]} rotation-x={-0.22}>
+        <boxGeometry args={[0.09, 0.26, 0.03]} />
         <meshStandardMaterial color={colors.scarf} roughness={1} />
       </mesh>
 
