@@ -7,6 +7,7 @@ import TrashCans from "./props/TrashCans";
 import Atmosphere from "./scene/Atmosphere";
 import Controls from "./scene/Controls";
 import ResponsiveFov from "./scene/ResponsiveFov";
+import HideLoadingScreen from "./scene/HideLoadingScreen";
 import Lights from "./scene/Lights";
 import Street from "./street/Street";
 import ChristmasTree from "./tree/ChristmasTree";
@@ -19,6 +20,7 @@ export default function Experience() {
 
   return (
     <>
+      <HideLoadingScreen />
       <ResponsiveFov />
       <Atmosphere />
       <Lights />
