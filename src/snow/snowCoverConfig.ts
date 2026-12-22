@@ -13,6 +13,11 @@ const snowCover = {
     coverage: 0.4, // less than on the ground, so the green stays visible
     patchScale: 3, // smaller patches: the tree is narrow
   },
+  // Only a thin, patchy dusting on the road: traffic keeps it mostly clear.
+  road: {
+    coverage: 0.25,
+    patchScale: 1.6,
+  },
 };
 
 export default snowCover;

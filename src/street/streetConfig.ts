@@ -19,7 +19,7 @@ const street = {
 
   road: {
     width: 7, // two lanes behind the curb
-    color: "#8f8c87",
+    color: "#55524e", // dark asphalt, so the center line stays readable in the snow
   },
 
   centerLine: {
