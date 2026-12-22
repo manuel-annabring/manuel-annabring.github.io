@@ -15,7 +15,7 @@ export default function Lights() {
 
   return (
     <>
-      <Environment files="/environments/potsdamer_platz_1k.hdr" environmentIntensity={environmentIntensity} />
+      <Environment files="/environments/potsdamer_platz_256.hdr" environmentIntensity={environmentIntensity} />
       <directionalLight color={color} position={position} intensity={intensity} />
     </>
   );
