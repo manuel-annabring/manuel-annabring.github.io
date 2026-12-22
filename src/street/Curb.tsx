@@ -1,3 +1,4 @@
+import snowCover from "../snow/snowCoverConfig";
 import SnowyMaterial from "../snow/SnowyMaterial";
 import street from "./streetConfig";
 
@@ -11,7 +12,7 @@ export default function Curb({ topY, curbEdgeZ }: { topY: number; curbEdgeZ: num
   return (
     <mesh position={[0, topY - totalHeight / 2, centerZ]}>
       <boxGeometry args={[street.length, totalHeight, width]} />
-      <SnowyMaterial color={color} />
+      <SnowyMaterial color={color} snow={snowCover.curb} />
     </mesh>
   );
 }

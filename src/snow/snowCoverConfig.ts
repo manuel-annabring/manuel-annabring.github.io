@@ -13,6 +13,11 @@ const snowCover = {
     coverage: 0.4, // less than on the ground, so the green stays visible
     patchScale: 3, // smaller patches: the tree is narrow
   },
+  // The curb is a narrow strip: less snow and smaller patches, so the stone still shows.
+  curb: {
+    coverage: 0.4,
+    patchScale: 1.5,
+  },
   // The road: tyres keep the wheel tracks almost clear, snow stays between them and at the edges.
   road: {
     coverage: 0.45, // between the tracks
