@@ -7,7 +7,7 @@ const street = {
 
   sidewalk: {
     depth: 10, // from the curb toward the camera
-    color: "#d8d0bf",
+    color: "#7f786b", // darker than the snow, so the patches read
   },
 
   curb: {
