@@ -8,7 +8,6 @@ import Atmosphere from "./scene/Atmosphere";
 import Controls from "./scene/Controls";
 import Layout from "./scene/Layout";
 import Lights from "./scene/Lights";
-import Shadows from "./scene/Shadows";
 import Street from "./street/Street";
 import ChristmasTree from "./tree/ChristmasTree";
 import Pedestrians from "./pedestrians/Pedestrians";
@@ -34,7 +33,6 @@ export default function Experience() {
         <Pedestrians />
         <Column />
         <Content />
-        <Shadows />
         <Snow />
       </Layout>
     </>

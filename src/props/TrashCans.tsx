@@ -1,3 +1,5 @@
+import BlobShadow from "../scene/BlobShadow";
+import shadow from "../scene/shadowConfig";
 import street from "../street/streetConfig";
 import useStreetLevels from "../street/useStreetLevels";
 import TrashCan from "./TrashCan";
@@ -13,6 +15,7 @@ export default function TrashCans() {
       {trashCan.positionsX.map((x) => (
         <group key={x} position={[x, sidewalkTopY, z]}>
           <TrashCan />
+          <BlobShadow width={shadow.trashCan.size} />
         </group>
       ))}
     </group>

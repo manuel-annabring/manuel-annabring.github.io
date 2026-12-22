@@ -1,3 +1,5 @@
+import BlobShadow from "../scene/BlobShadow";
+import shadow from "../scene/shadowConfig";
 import street from "../street/streetConfig";
 import useStreetLevels from "../street/useStreetLevels";
 import Bench from "./Bench";
@@ -13,6 +15,7 @@ export default function Benches() {
       {bench.positionsX.map((x) => (
         <group key={x} position={[x, sidewalkTopY, z]}>
           <Bench />
+          <BlobShadow width={shadow.bench.width} depth={shadow.bench.depth} />
         </group>
       ))}
     </group>

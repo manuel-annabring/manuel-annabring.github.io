@@ -1,3 +1,5 @@
+import BlobShadow from "../scene/BlobShadow";
+import shadow from "../scene/shadowConfig";
 import street from "../street/streetConfig";
 import useStreetLevels from "../street/useStreetLevels";
 import StreetLamp from "./StreetLamp";
@@ -18,6 +20,7 @@ export default function StreetLamps() {
       {streetLamp.positionsX.map((x) => (
         <group key={x} position={[x, sidewalkTopY, z]}>
           <StreetLamp />
+          <BlobShadow width={shadow.lampBase.size} />
           {litPositions.includes(x) && (
             // just below the lamp head
             <pointLight

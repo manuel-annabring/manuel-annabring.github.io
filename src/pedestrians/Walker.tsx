@@ -1,4 +1,6 @@
 import { useFrame } from "@react-three/fiber";
+import BlobShadow from "../scene/BlobShadow";
+import shadow from "../scene/shadowConfig";
 import { useRef } from "react";
 import { MathUtils, type Group } from "three";
 import Pedestrian, { type PedestrianMotion } from "./Pedestrian";
@@ -48,6 +50,7 @@ export default function Walker({ walker, groundY }: { walker: WalkerConfig; grou
   return (
     <group ref={walkerRef} position={[startX, groundY, z]} rotation-y={walkingAngle}>
       <Pedestrian motion={motionRef} colors={colors} />
+      <BlobShadow width={shadow.pedestrian.size} />
     </group>
   );
 }

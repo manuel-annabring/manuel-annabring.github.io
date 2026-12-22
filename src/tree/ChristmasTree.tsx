@@ -1,3 +1,5 @@
+import BlobShadow from "../scene/BlobShadow";
+import shadow from "../scene/shadowConfig";
 import street from "../street/streetConfig";
 import useStreetLevels from "../street/useStreetLevels";
 import Baubles from "./Baubles";
@@ -14,6 +16,7 @@ export default function ChristmasTree() {
   return (
     <group position={[tree.positionX, sidewalkTopY, z]}>
       <Tree />
+      <BlobShadow width={shadow.tree.size} />
       <Baubles />
       <StringLights />
       <group position-y={tree.height}>
