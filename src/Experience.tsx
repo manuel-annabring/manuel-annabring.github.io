@@ -4,6 +4,7 @@ import Content from "./content/Content";
 import Benches from "./props/Benches";
 import StreetLamps from "./props/StreetLamps";
 import TrashCans from "./props/TrashCans";
+import Atmosphere from "./scene/Atmosphere";
 import Controls from "./scene/Controls";
 import Layout from "./scene/Layout";
 import Lights from "./scene/Lights";
@@ -19,7 +20,7 @@ export default function Experience() {
 
   return (
     <>
-      <color args={["ivory"]} attach="background" />
+      <Atmosphere />
       <Lights />
       {introIsFinished && <Controls />}
 
