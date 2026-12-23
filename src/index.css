@@ -7,16 +7,6 @@ body,
   overflow: hidden;
 }
 
-/* iOS Safari only: make the scene taller than the page so it also shows behind the browser toolbar.
-   lvh is the largest viewport; the extra 40px covers the strip below it. The status bar stays solid. */
-@supports (-webkit-touch-callout: none) {
-  html,
-  body,
-  #root {
-    height: calc(100lvh + 40px);
-  }
-}
-
 .r3f {
   touch-action: none;
 }
